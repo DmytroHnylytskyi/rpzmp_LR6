@@ -1,0 +1,24 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+# Kotlin build cache та локальні налаштування IDE
+.kotlin/
+/.idea/
+# Приватні ключі та паролі підпису релізної збірки (ПЗ №27)
+/keystore.properties
+/keystore/*.jks
+/keystore/*.keystore
+/release-artifacts/
+

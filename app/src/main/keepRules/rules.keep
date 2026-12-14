@@ -1,0 +1,32 @@
+# Правила R8/ProGuard для релізної збірки AeroGrid 6.0 (ПЗ №27).
+# Забезпечують захист коду від зворотного проєктування, мінімізацію
+# байткоду та збереження моделей серіалізації й рефлексії.
+
+# Збереження імен полів для Gson-серіалізації (REST DTO, JSON-аналітика, медіа-метадані)
+-keepattributes Signature, *Annotation*, InnerClasses, EnclosingMethod
+-keep class ua.kpi.windpower.data.remote.dto.** { *; }
+-keep class ua.kpi.windpower.data.analytics.** { *; }
+-keep class ua.kpi.windpower.data.media.** { *; }
+
+# Retrofit2 API інтерфейси та методи
+-keep,allowobfuscation,allowshrinking interface retrofit2.Call
+-keep,allowobfuscation,allowshrinking class retrofit2.Response
+-keep interface ua.kpi.windpower.data.remote.WindApiService { *; }
+
+# Room entities та DAO
+-keep class ua.kpi.windpower.data.db.entities.** { *; }
+
+# MPAndroidChart (використовує рефлексію для анімацій та даних графіка)
+-keep class com.github.mikephil.charting.** { *; }
+-dontwarn com.github.mikephil.charting.**
+
+# osmdroid (OpenStreetMap)
+-keep class org.osmdroid.** { *; }
+-dontwarn org.osmdroid.**
+
+# WorkManager Workers
+-keep class ua.kpi.windpower.data.notifications.*Worker { *; }
+
+# Залишаємо лише номери рядків для зрозумілих стек-трейсів у release Crashlytics/Logcat
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
